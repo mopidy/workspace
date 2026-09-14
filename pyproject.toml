@@ -40,3 +40,8 @@ mopidy-tunein = { workspace = true }
 [tool.uv.workspace]
 members = ["mopidy", "mopidy-*"]
 exclude = ["mopidy-ext-template"]
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.40.1",
+]
