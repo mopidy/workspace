@@ -50,6 +50,16 @@ _Avoid_: Audio engine, audio backend, player
 Mopidy's current playback engine, `mopidy.audio`. `GstAudio` implements it
 with GStreamer.
 
+**Playback state**:
+What core reports to clients: stopped, playing or paused. Core owns it.
+_Avoid_: State, player state
+
+**Pipeline state**:
+The state of the media framework pipeline in the playback engine, for
+example the GStreamer element states NULL, READY, PAUSED and PLAYING. It
+can differ from the playback state, for example while the pipeline buffers.
+_Avoid_: State, audio state, GStreamer state
+
 **Stream metadata**:
 Metadata that the playback engine reports while it plays, and that can
 change during playback, such as the ICY title of a radio stream. Only the
