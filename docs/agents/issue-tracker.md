@@ -41,11 +41,13 @@ Run `gh issue view -R mopidy/<repo> <number> --comments`.
 
 ## Wayfinding operations
 
-Used by `/wayfinder`. The **map** is a single issue with **child** issues as tickets.
+Used by `/wayfinder`. Do not put maps and decision tickets on GitHub. Plan
+larger work locally until it is ready for implementation:
 
-- **Map**: a single issue labelled `wayfinder:map`, holding the Notes / Decisions-so-far / Fog body. Create it in the repo that owns the work, or in `mopidy/mopidy` if the work spans repos: `gh issue create -R mopidy/<repo> --label wayfinder:map`.
-- **Child ticket**: an issue created with `--parent <map URL>`, in the repo that owns the ticket's code. Labels: `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). Once claimed, the ticket is assigned to the driving dev.
-- **Blocking**: GitHub's native issue dependencies. Add an edge with `gh issue edit -R mopidy/<repo> <child> --add-blocked-by <blocker URL>`, or `--blocked-by` on `gh issue create`. A ticket is unblocked when every blocker is closed.
-- **Frontier query**: list the map's open sub-issues (`gh issue view <map URL> --json subIssues`), drop any with an open blocker (`blockedBy`) or an assignee; first in map order wins.
-- **Claim**: `gh issue edit <ticket URL> --add-assignee @me`, the session's first write.
-- **Resolve**: `gh issue comment <ticket URL> --body "<answer>"`, then `gh issue close <ticket URL>`, then append a context pointer (gist + link) to the map's Decisions-so-far.
+- Keep the map, its decision tickets and the research findings in the local
+  planning directory that the user-level agent instructions name. If they
+  name none, ask the user where to keep them.
+- Do not push research findings as Git branches. Write them as files next to
+  the map.
+- When the way is clear, write the build tickets locally. With the user's
+  approval, create them as GitHub issues as "Which repo" tells you.
