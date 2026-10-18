@@ -51,7 +51,10 @@ Mopidy's current playback engine, `mopidy.audio`. `GstAudio` implements it
 with GStreamer.
 
 **Playback state**:
-What core reports to clients: stopped, playing or paused. Core owns it.
+What clients see: stopped, playing or paused. It is the state that the
+playback engine was told to go to, corrected by what happened, such as the
+end of the stream or an error. The playback engine owns it, and core keeps
+a copy.
 _Avoid_: State, player state
 
 **Pipeline state**:
