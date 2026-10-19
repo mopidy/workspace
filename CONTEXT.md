@@ -53,8 +53,8 @@ with GStreamer.
 **Playback state**:
 What clients see: stopped, playing or paused. It is the state that the
 playback engine was told to go to, corrected by what happened, such as the
-end of the stream or an error. The playback engine owns it, and core keeps
-a copy.
+end of the stream or an output error. The playback engine owns it, and core
+keeps a copy.
 _Avoid_: State, player state
 
 **Pipeline state**:
@@ -62,6 +62,19 @@ The state of the media framework pipeline in the playback engine, for
 example the GStreamer element states NULL, READY, PAUSED and PLAYING. It
 can differ from the playback state, for example while the pipeline buffers.
 _Avoid_: State, audio state, GStreamer state
+
+**Stream error**:
+An error in the playback engine that the current stream causes, for example
+a URI that is not found, a failed connection or media that cannot be
+decoded. The track is unplayable, and playback goes on with the next track.
+_Avoid_: Playback error, GStreamer error
+
+**Output error**:
+An error in the playback engine that the audio output causes, for example a
+busy or lost output device. No track is the cause, and the playback state
+becomes stopped. An error that the playback engine cannot classify is an
+output error.
+_Avoid_: Playback error, sink error
 
 **Stream metadata**:
 Metadata that the playback engine reports while it plays, and that can
