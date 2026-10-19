@@ -3,6 +3,13 @@
 Mopidy is a music server that is extended by extensions. This glossary covers
 Mopidy core and all extensions.
 
+## Music
+
+**Track**:
+One playable item with a URI and metadata, such as name, artists, album
+and length. A radio stream is also a track.
+_Avoid_: Song
+
 ## HTTP
 
 **HTTP frontend**:
@@ -84,7 +91,7 @@ _Avoid_: Tags
 
 **Stream title**:
 The field of the stream metadata that tells what plays now, for example the
-current song on a radio stream.
+artist and title that a radio stream sends for the music it plays now.
 
 **Reader**:
 The object that reads media and playlist documents without playing them,
