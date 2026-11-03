@@ -7,7 +7,7 @@ Mopidy core and all extensions.
 
 **Track**:
 One playable item with a URI and metadata, such as name, artists, album
-and length. A radio stream is also a track.
+and length. A radio station is also a track.
 _Avoid_: Song
 
 ## HTTP
@@ -70,6 +70,12 @@ example the GStreamer element states NULL, READY, PAUSED and PLAYING. It
 can differ from the playback state, for example while the pipeline buffers.
 _Avoid_: State, audio state, GStreamer state
 
+**Stream**:
+One play of one playback target by the playback engine, from stream start
+to end of stream. Core makes a new stream each time a track plays, so a
+track that plays two times gives two streams.
+_Avoid_: Elementary stream (an audio stream inside the media), playback item
+
 **Stream error**:
 An error in the playback engine that the current stream causes, for example
 a URI that is not found, a failed connection or media that cannot be
@@ -85,13 +91,13 @@ _Avoid_: Playback error, sink error
 
 **Stream metadata**:
 Metadata that the playback engine reports while it plays, and that can
-change during playback, such as the ICY title of a radio stream. Only the
+change during playback, such as the ICY title of a radio station. Only the
 playback engine gives stream metadata. The reader does not.
 _Avoid_: Tags
 
 **Stream title**:
 The field of the stream metadata that tells what plays now, for example the
-artist and title that a radio stream sends for the music it plays now.
+artist and title that a radio station sends for the music it plays now.
 
 **Reader**:
 The object that reads media and playlist documents without playing them,
@@ -169,7 +175,7 @@ _Avoid_: Resolve, unwrap, translate, find stream
 
 **Playback target**:
 The URI to give to the playback engine, such as a local audio file, an HTTP
-radio stream or an HLS stream. It is not a playlist document. It is not a
+radio station or an HLS stream. It is not a playlist document. It is not a
 promise that playback works: when find playback target cannot read a URI
 that is not a playlist document, it gives that URI as an unverified
 playback target, without media info.
