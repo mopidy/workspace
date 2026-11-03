@@ -30,7 +30,7 @@ Conventions:
   <https://mpv.io/manual/stable/> is generated from `mpv:DOCS/man/*.rst`.
 - "Unverified" marks a statement that this research did not check against a
   source or a test.
-- Glossary: this document was written before the terms in `CONTEXT.md`,
+- Glossary: this document was written before the terms in `GLOSSARY.md`,
   section "Audio and media", were settled. Here, "scanner" means the
   media info reader (today `mopidy.audio.scan.Scanner`), and "resolve" means
   find playback target (today `_unwrap_stream()` in the stream extension).

@@ -123,4 +123,4 @@ State labels `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`;
 
 ### Domain docs
 
-Single-context: one `workspace/CONTEXT.md` and `workspace/docs/adr/` for core and all extensions. See `workspace/docs/agents/domain.md`.
+Single-context: one `workspace/GLOSSARY.md` and `workspace/docs/adr/` for core and all extensions. See `workspace/docs/agents/domain.md`.
