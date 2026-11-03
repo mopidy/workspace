@@ -181,9 +181,11 @@ read: it tries the next one.
 _Avoid_: Resolve, unwrap, translate, find stream
 
 **Playback target**:
-The URI to give to the playback engine, such as a local audio file, an HTTP
-radio station or an HLS stream. It is not a playlist document. It is not a
-promise that playback works: when find playback target cannot read a URI
+The URI to give to the playback engine, and how to play it, for example
+with no buffer ahead, for a radio broadcast. The URI can be a local audio
+file, an HTTP radio station or an HLS stream. For a track, the backend
+gives the playback target to core. It is not a playlist document. It is not
+a promise that playback works: when find playback target cannot read a URI
 that is not a playlist document, it gives that URI as an unverified
 playback target, without media info.
 _Avoid_: Stream URI, stream
