@@ -76,6 +76,13 @@ to end of stream. Core makes a new stream each time a track plays, so a
 track that plays two times gives two streams.
 _Avoid_: Elementary stream (an audio stream inside the media), playback item
 
+**Engine status**:
+What the playback engine reports about itself at one version: the playback
+state, the current stream and the stream that plays next. Each change gives
+a new version. Core keeps a copy, and ignores a status with a lower version
+than its copy.
+_Avoid_: Snapshot, engine state
+
 **Stream error**:
 An error in the playback engine that the current stream causes, for example
 a URI that is not found, a failed connection or media that cannot be
