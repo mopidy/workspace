@@ -53,6 +53,13 @@ as long as the process. It does not read media info of URIs that it does not
 play.
 _Avoid_: Audio engine, audio backend, player
 
+**Driver**:
+The part of the playback engine that a media framework implements. It plays
+the current stream and the queued stream to the audio output, and reports
+what happens, such as a stream start or an error. The rest of the playback
+engine does not depend on a media framework.
+_Avoid_: Playback driver, engine backend
+
 **Audio**:
 Mopidy's current playback engine, `mopidy.audio`. `GstAudio` implements it
 with GStreamer.
