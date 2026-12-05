@@ -101,6 +101,35 @@ Whenever you make changes in any of the cloned repos, `uv` will detect it and
 update the installation whenever needed, making sure you're always running the
 latest code from across the repos.
 
+## macOS with Homebrew
+
+Install GStreamer and the build dependencies from Homebrew, as the
+[Mopidy installation docs](https://docs.mopidy.com/stable/installation/manual/)
+describe.
+
+Then make uv use Homebrew's Python. Only Homebrew's Python finds the Homebrew
+libraries that GObject introspection loads. With the Python builds from uv or
+mise, `import gi` fails with
+`Failed to load shared library 'libgobject-2.0.0.dylib'`.
+
+With mise, add `~/mopidy-dev/.mise.local.toml`:
+
+```toml
+[env]
+UV_PYTHON = "/opt/homebrew/bin/python3.15"
+```
+
+Then trust it and recreate the virtualenv:
+
+```sh
+cd ~/mopidy-dev/
+mise trust .mise.local.toml
+uv sync --all-packages --all-groups --all-extras --reinstall
+```
+
+Without mise, export `UV_PYTHON` in your shell. On an Intel Mac, use
+`/usr/local` instead of `/opt/homebrew`.
+
 ## Nix development shell
 
 The optional Nix flake supplies Python interpreters and native dependencies for
