@@ -41,7 +41,10 @@ mopidy-tunein = { workspace = true }
 members = ["mopidy", "mopidy-*"]
 exclude = ["mopidy-ext-template"]
 
-[dependency-groups]
-dev = [
-    "basedpyright>=1.40.1",
+[tool.uv]
+# The members pin dev tools in their own pyproject.toml. These overrides make
+# all members use one version in the shared venv, also when the pins differ.
+override-dependencies = [
+    "ruff == 0.17.6",
+    "ty == 1.1.0",
 ]
