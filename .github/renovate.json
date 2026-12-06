@@ -1,40 +1,29 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:best-practices",
-    "schedule:monthly",
-    ":maintainLockFilesMonthly",
-    ":automergePr",
-    ":automergeRequireAllStatusChecks"
+    "github>mopidy/infra//renovate/base",
+    "github>mopidy/infra//renovate/linters"
   ],
-  "enabledManagers": ["nix", "github-actions"],
-  "timezone": "Europe/Oslo",
-  "minimumReleaseAge": "7 days",
-  "internalChecksFilter": "strict",
-  "prConcurrentLimit": 3,
-  "automerge": false,
+  "enabledManagers": ["custom.regex", "github-actions", "nix"],
   "nix": {
     "enabled": true
   },
+  "customManagers": [
+    {
+      "description": "Update the linter versions in the uv override-dependencies",
+      "customType": "regex",
+      "managerFilePatterns": ["/^pyproject\\.toml$/"],
+      "matchStrings": [
+        "\"(?<depName>ruff|ty) == (?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "pypi"
+    }
+  ],
   "packageRules": [
     {
       "description": "Git references have no release timestamps",
       "matchDatasources": ["git-refs"],
       "minimumReleaseAgeBehaviour": "timestamp-optional"
-    },
-    {
-      "description": "Automerge only Nix lockfile maintenance after required CI and reviews",
-      "matchManagers": ["nix"],
-      "matchUpdateTypes": ["lockFileMaintenance"],
-      "automerge": true,
-      "automergeStrategy": "merge-commit",
-      "platformAutomerge": true
     }
-  ],
-  "vulnerabilityAlerts": {
-    "enabled": true,
-    "automerge": false,
-    "minimumReleaseAge": "0 days",
-    "schedule": ["at any time"]
-  }
+  ]
 }
