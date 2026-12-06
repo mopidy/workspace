@@ -48,8 +48,7 @@ uv run pytest tests/core/test_playback.py::TestPlayback::test_play
 # Watch tests (re-runs on file changes)
 uv run ptw -- tests/
 
-# Type checking (use both)
-uv run pyright src
+# Type checking
 uv run ty check src
 
 # Linting & formatting
@@ -108,7 +107,7 @@ The user keeps `jekyll serve` running in `website/` on port 4000. Preview pages 
 - Python 3.13+, ruff for linting/formatting (select = ALL with specific ignores)
 - Google-style docstrings
 - Test mirrors source structure: `src/mopidy/core/_playback.py` -> `tests/core/test_playback.py`
-- pyright in standard mode for type checking
+- ty for type checking in core. Most extensions still use pyright.
 - Extensions import only the public API, for example `mopidy.models`, not private modules such as `mopidy.models._base`. The bundled extensions in `mopidy/src/mopidy/_exts/` are part of core, so they can import private types under `TYPE_CHECKING`. Do not export a type only to obey this rule.
 
 ## Agent skills
