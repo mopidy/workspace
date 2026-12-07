@@ -10,11 +10,11 @@ This is a **uv workspace** for developing [Mopidy](https://mopidy.com/) and its 
 
 - `workspace/` — the workspace repo (`mopidy/workspace`). It holds the shared `pyproject.toml` and `.mise.toml`, which are symlinked into `~/mopidy-dev/`. This makes `~/mopidy-dev/` the uv workspace root and keeps `.venv/` and `uv.lock` there.
 - `mopidy/` — the core Mopidy music server (Python, GStreamer-based)
-- `mopidy-*/` — Mopidy extensions (mopidy-mpd, mopidy-spotify, mopidy-local, etc.), one checkout each. These and `mopidy/` are the uv workspace members. `mopidy-ext-template/` is excluded.
+- `mopidy-*/` — Mopidy extensions (mopidy-mpd, mopidy-spotify, mopidy-api-explorer, etc.), one checkout each. These and `mopidy/` are the uv workspace members. `mopidy-ext-template/` is excluded.
 - `mopidy.js/` — JavaScript client library (TypeScript/npm)
 - `website/` — mopidy.com (Zola)
 - `apt/` — apt.mopidy.com, Debian package repository (Zola)
-- `infrastructure/` — CI Docker images
+- `infra/` — infrastructure as code (Pulumi) and the CI Docker image
 - `mopidy-ext-template/` — Copier template for new extensions
 
 Run version control commands for the workspace repo itself from `workspace/`.
