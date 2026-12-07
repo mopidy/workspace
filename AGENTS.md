@@ -12,8 +12,8 @@ This is a **uv workspace** for developing [Mopidy](https://mopidy.com/) and its 
 - `mopidy/` — the core Mopidy music server (Python, GStreamer-based)
 - `mopidy-*/` — Mopidy extensions (mopidy-mpd, mopidy-spotify, mopidy-local, etc.), one checkout each. These and `mopidy/` are the uv workspace members. `mopidy-ext-template/` is excluded.
 - `mopidy.js/` — JavaScript client library (TypeScript/npm)
-- `website/` — mopidy.com (Jekyll)
-- `apt/` — Debian package repository (Jekyll site)
+- `website/` — mopidy.com (Zola)
+- `apt/` — apt.mopidy.com, Debian package repository (Zola)
 - `infrastructure/` — CI Docker images
 - `mopidy-ext-template/` — Copier template for new extensions
 
@@ -100,7 +100,7 @@ Extensions use a flat `src/mopidy_<name>/` layout (underscore, not hyphen). They
 
 ## Website
 
-The user keeps `jekyll serve` running in `website/` on port 4000. Preview pages at <http://127.0.0.1:4000/>. Do not stop it, and do not start a second server. Its watcher rebuilds `_site/` when files change, so do not run `jekyll build`.
+The user keeps `zola serve` running in `website/`, so <http://127.0.0.1:1111/> shows the changes. Do not stop it, and do not start a second server. It rebuilds when files change, so do not run a build.
 
 ## Key conventions
 
