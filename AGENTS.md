@@ -154,9 +154,9 @@ parent issue in `mopidy/mopidy`. See `workspace/docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-State labels `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`;
-categories are GitHub issue types; wontfix is "close as not planned". See
-`workspace/docs/agents/triage-labels.md`.
+State labels `needs-triage`, `needs-info`, `ready-for-human`; agent-ready work is
+a local ticket with no label; categories are GitHub issue types; wontfix is
+"close as not planned". See `workspace/docs/agents/triage-labels.md`.
 
 ### Domain docs
 
