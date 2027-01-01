@@ -61,7 +61,7 @@ uv run pytest tests/core/test_playback.py::TestPlayback::test_play
 uv run ptw -- tests/
 
 # Type checking
-uv run ty check src
+uv run ty check
 
 # Linting & formatting
 uv run ruff check .
